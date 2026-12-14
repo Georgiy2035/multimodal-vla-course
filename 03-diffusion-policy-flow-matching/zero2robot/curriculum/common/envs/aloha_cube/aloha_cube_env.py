@@ -113,7 +113,10 @@ class AlohaCubeEnv:
         # (identity relpose, zero anchor); combined with snapping the cube to the
         # gripper on grasp, the weld then starts and stays satisfied.
         for eid in self._eid.values():
-            self.model.eq_data[eid, :] = [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1]
+            row = [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1]
+        width = self.model.eq_data.shape[1]
+        padded = row + [0] * (width - len(row))
+        self.model.eq_data[eid, :] = padded[:width]
         self._step_count = 0
         self._success_streak = 0
         self._success = False
